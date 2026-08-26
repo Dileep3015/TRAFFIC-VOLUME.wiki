@@ -1,4 +1,4 @@
-# Deployment Strategy & Cost Optimization
+### Deployment Strategy & Cost Optimization
 
 ## Why I Chose a Free Deployment Approach
 
