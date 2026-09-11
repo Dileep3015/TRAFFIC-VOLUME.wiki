@@ -29,6 +29,8 @@ RandomForestRegressor(
 
 This allows each decision tree to keep growing until its stopping conditions are reached. With 100 trees, the resulting forest can contain a very large number of tree nodes, which makes the serialized .pkl file large.
 
+## This is the modified code which carries 56 MB model
+
 RandomForestRegressor(
     n_estimators=50,
     max_depth=20,
@@ -36,6 +38,8 @@ RandomForestRegressor(
     random_state=42,
     n_jobs=-1
 )
+
+## Explanation
 
 The biggest contributors to the file-size reduction were:
 
@@ -45,7 +49,7 @@ unlimited depth → maximum depth of 20.
 
 min_samples_leaf=2 also restricts unnecessary tree growth.
 
-So my process is:
+## So my process is:
 
 Original Random Forest
 100 trees
