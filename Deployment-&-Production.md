@@ -20,11 +20,55 @@ The initial model used 100 trees with unlimited depth. During deployment, the mo
 
 ## This is the original code which carries 308 MB model
 
-```text
 RandomForestRegressor(
     n_estimators=100,
     max_depth=None
 )
+
+## Minimizing the model
+
+This allows each decision tree to keep growing until its stopping conditions are reached. With 100 trees, the resulting forest can contain a very large number of tree nodes, which makes the serialized .pkl file large.
+
+RandomForestRegressor(
+    n_estimators=50,
+    max_depth=20,
+    min_samples_leaf=2,
+    random_state=42,
+    n_jobs=-1
+)
+
+The biggest contributors to the file-size reduction were:
+
+100 → 50 trees
+and
+unlimited depth → maximum depth of 20.
+
+min_samples_leaf=2 also restricts unnecessary tree growth.
+
+So my process is:
+
+Original Random Forest
+100 trees
+Unlimited tree depth
+        ↓
+Very large number of tree nodes
+        ↓
+model.pkl ≈ 308 MB
+        ↓
+Deployment exceeded available memory
+        ↓
+Reduce forest complexity
+        ↓
+50 trees
+max_depth = 20
+min_samples_leaf = 2
+        ↓
+Much fewer tree nodes
+        ↓
+model.pkl ≈ 56 MB
+        ↓
+Much more suitable for deployment
+
 
 ## Deployment Architecture
 
