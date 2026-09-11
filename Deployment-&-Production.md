@@ -18,8 +18,9 @@ I reduced the Random Forest model size from approximately 308 MB to 56 MB by red
 
 The initial model used 100 trees with unlimited depth. During deployment, the model caused memory issues, so I reduced the forest to 50 trees, constrained each tree to a maximum depth of 20, and set min_samples_leaf=2. This substantially reduced the number of nodes stored in the serialized model, bringing the model size down from around 308 MB to around 56 MB while retaining useful prediction performance.
 
-#This is the original code which carries 308 MB model
+## This is the original code which carries 308 MB model
 
+```text
 RandomForestRegressor(
     n_estimators=100,
     max_depth=None
