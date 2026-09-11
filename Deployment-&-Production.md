@@ -51,27 +51,29 @@ min_samples_leaf=2 also restricts unnecessary tree growth.
 
 ## So my process is:
 
-1. _### Original Random Forest_
-1. _### 100 trees_
-1. _### Unlimited tree depth_
-1. _###         ↓_
-1. _### Very large number of tree nodes_
-1. _###         ↓_
-1. _### model.pkl ≈ 308 MB_
-1. _###         ↓_
-1. _### Deployment exceeded available memory_
-1. _###         ↓_
-1. _### Reduce forest complexity_
-1. _###         ↓_
-1. _### 50 trees_
-1. _### max_depth = 20_
-1. _### min_samples_leaf = 2_
-1. _###         ↓_
-1. _### Much fewer tree nodes_
-1. _###         ↓_
-1. _### model.pkl ≈ 56 MB_
-1. _###         ↓_
-1. _### Much more suitable for deployment_
+Original Random Forest
+100 trees
+Unlimited tree depth
+        ↓
+Very large number of tree nodes
+        ↓
+model.pkl ≈ 308 MB
+        ↓
+Deployment exceeded available memory
+        ↓
+Reduce forest complexity
+        ↓
+50 trees
+max_depth = 20
+min_samples_leaf = 2
+        ↓
+Much fewer tree nodes
+        ↓
+model.pkl ≈ 56 MB
+        ↓
+Much more suitable for deployment
+
+
 
 ## Deployment Architecture
 
@@ -113,3 +115,4 @@ The application follows this deployment architecture:
                             │
                             ▼
                     Traffic Prediction
+
