@@ -51,28 +51,27 @@ min_samples_leaf=2 also restricts unnecessary tree growth.
 
 ## So my process is:
 
-```Original Random Forest```
-```100 trees```
-```Unlimited tree depth```
-        ```↓```
-```Very large number of tree nodes```
-        ```↓```
-```model.pkl ≈ 308 MB```
-        ```↓```
-```Deployment exceeded available memory```
-        ```↓```
-```Reduce forest complexity```
-        ```↓```
-```50 trees```
-```max_depth = 20```
-```min_samples_leaf = 2```
-        ```↓```
-```Much fewer tree nodes```
-        ```↓```
-```model.pkl ≈ 56 MB```
-        ```↓```
-```Much more suitable for deployment```
-
+### _Original Random Forest_
+### _100 trees_
+### _Unlimited tree depth_
+###         _↓_
+### _Very large number of tree nodes_
+###         _↓_
+### _model.pkl ≈ 308 MB_
+###         _↓_
+### _Deployment exceeded available memory_
+###         _↓_
+### _Reduce forest complexity_
+###         _↓_
+### _50 trees_
+### _max_depth = 20_
+### _min_samples_leaf = 2_
+###         _↓_
+### _Much fewer tree nodes_
+###         _↓_
+### _model.pkl ≈ 56 MB_
+###         _↓_
+### _Much more suitable for deployment_
 
 ## Deployment Architecture
 
